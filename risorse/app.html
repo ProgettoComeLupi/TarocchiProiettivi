@@ -3556,9 +3556,10 @@ body.course18-lab-mode .course264-lab-container #course17-lab .course17-lab-head
 <section class="c232-section">
  <h3>Componenti software e licenze</h3>
  <p>Le componenti tecniche incluse nel file HTML mantengono le proprie licenze, distinte da quelle dei libri e delle immagini.</p>
- <ul><li><strong>PDF.js</strong>: lettore PDF incorporato, licenza <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</li>
- <li><strong>PeerJS 1.5.5</strong>: componente WebRTC presente nelle risorse originali del Laboratorio integrato, licenza <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>. Le funzioni di connessione professionale non sono esposte nel percorso didattico.</li>
- <li><strong>Dipendenze nei bundle</strong>: componenti WebRTC e di codifica, fra cui EventEmitter3 (MIT), WebRTC Adapter (BSD-3-Clause), BinaryPack e MessagePack (licenze permissive da verificare in relazione alle versioni effettivamente incluse).</li></ul>
+ <ul><li><strong>PDF.js 5.6.205</strong> (© Mozilla Foundation): lettore PDF incorporato, licenza <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache 2.0</a>.</li>
+ <li><strong>Trystero 0.27.0</strong> (© 2021 Dan Motzenbecker): incontro dei dispositivi tramite Nostr e WebTorrent nel Laboratorio, licenza <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.</li>
+ <li><strong>PeerJS 1.5.5</strong> (© 2015 Michelle Bu e Eric Zhang): componente WebRTC presente nelle risorse originali del Laboratorio integrato, licenza <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>. Le funzioni di connessione professionale non sono esposte nel percorso didattico.</li>
+ <li><strong>@noble/secp256k1 3.2.0</strong> (© 2019 Paul Miller): firme crittografiche per la rete Nostr, inclusa in Trystero, licenza MIT.</li><li>Incluse in PeerJS: <strong>EventEmitter3 4.0.7</strong> (© 2014 Arnout Kazemier, MIT), <strong>webrtc-adapter 9.0.6</strong> (© 2014 The WebRTC project authors, © 2018 The adapter.js project authors, BSD-3-Clause), <strong>sdp 3.2.3</strong> (© 2017 Philipp Hancke, MIT), <strong>peerjs-js-binarypack 2.1.0</strong> (© 2012 Eric Zhang, MIT).</li></ul>
  <details class="c232-accordion"><summary>Licenza integrale PDF.js (Apache 2.0)</summary><pre class="c232-license-text">
                                  Apache License
                            Version 2.0, January 2004
@@ -3759,14 +3760,143 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-</pre></details>
+</pre></details><details class="c232-accordion"><summary>Testi integrali delle licenze di terze parti</summary><p style="font-size:12px;margin:10px 14px">Il software di terze parti è fornito «così com’è», senza garanzie, come previsto dalle rispettive licenze.</p><p style="font-size:12px;font-weight:700;margin:12px 14px 4px">Trystero 0.27.0 (@trystero-p2p/core, nostr, torrent) · MIT</p><pre class="c232-license-text" style="white-space:pre-wrap">Copyright (c) 2021 Dan Motzenbecker
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the &quot;Software&quot;), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.</pre><p style="font-size:12px;font-weight:700;margin:12px 14px 4px">@noble/secp256k1 3.2.0 · MIT</p><pre class="c232-license-text" style="white-space:pre-wrap">The MIT License (MIT)
+
+Copyright (c) 2019 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre><p style="font-size:12px;font-weight:700;margin:12px 14px 4px">EventEmitter3 4.0.7 · MIT</p><pre class="c232-license-text" style="white-space:pre-wrap">The MIT License (MIT)
+
+Copyright (c) 2014 Arnout Kazemier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre><p style="font-size:12px;font-weight:700;margin:12px 14px 4px">webrtc-adapter 9.0.6 · BSD-3-Clause</p><pre class="c232-license-text" style="white-space:pre-wrap">Copyright (c) 2014, The WebRTC project authors. All rights reserved.
+Copyright (c) 2018, The adapter.js project authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of Google nor the names of its contributors may
+    be used to endorse or promote products derived from this software
+    without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+&quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre><p style="font-size:12px;font-weight:700;margin:12px 14px 4px">sdp 3.2.3 · MIT</p><pre class="c232-license-text" style="white-space:pre-wrap">Copyright (c) 2017 Philipp Hancke
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre><p style="font-size:12px;font-weight:700;margin:12px 14px 4px">peerjs-js-binarypack 2.1.0 · MIT</p><pre class="c232-license-text" style="white-space:pre-wrap">Copyright (c) 2012 Eric Zhang, http://binaryjs.com
+
+(The MIT License)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+&quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
 </section>
 <section class="c232-section">
  <h3>Riservatezza e limiti del metodo</h3>
  <p>Il corso è uno strumento didattico di esplorazione proiettiva. Non costituisce uno strumento di diagnosi psicologica, non formula predizioni e non sostituisce una valutazione o un trattamento professionale.</p>
  <p>I dati di studio, le lezioni consultate, le verifiche e gli appunti sono gestiti localmente dal browser. Puoi esportare o importare un file JSON dal menu Strumenti. La conservazione dei dati locali dipende dalle impostazioni del browser e del dispositivo; proteggi i file esportati ed evita di inserirvi dati personali di terzi.</p>
  <p>La consultazione locale dei manuali e degli Arcani non richiede rete. I collegamenti a Wikimedia Commons e alle licenze esterne richiedono accesso a Internet.</p>
-</section><footer class="c234-credits-footer" aria-label="Autore, anno e versione">
+</section><section class="c232-section" id="c232-privacy"><h3>Informativa privacy</h3><p><em>Informativa resa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003. Aggiornata al 2 dicembre 2026.</em></p><h4>Titolare del trattamento</h4><p>Luciano Maiorano, autore di Tarocchi Proiettivi. Contatto: <a href="mailto:info@tarocchiproiettivi.it">info@tarocchiproiettivi.it</a>.</p><h4>Che cosa resta solo sul tuo dispositivo</h4><p>L’app non richiede registrazione né account e non ha un archivio centrale. Sedute, classificazioni, appunti, Quaderno, registrazioni vocali, progressi e verifiche del Corso restano nella memoria del browser del dispositivo e nei file che scegli di esportare. L’autore non vi ha accesso e non li riceve.</p><p>La memoria locale del browser serve solo a far funzionare l’app (salvataggi, preferenze, ripresa della sessione): è uno strumento tecnico necessario e non richiede consenso (art. 122 del Codice privacy). L’app non usa cookie di profilazione né di terze parti. Puoi cancellare questi dati in qualsiasi momento dalle impostazioni del browser o con le funzioni dell’app.</p><h4>Visita del sito www.tarocchiproiettivi.it</h4><ul><li><strong>Hosting.</strong> Il sito è pubblicato su GitHub Pages (GitHub, Inc., USA). Per consegnare le pagine e proteggere il servizio, i server registrano l’indirizzo IP e i dati tecnici della richiesta, secondo l’<a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">informativa di GitHub</a>. Base giuridica: legittimo interesse a pubblicare il sito in modo sicuro (art. 6, par. 1, lett. f GDPR).</li><li><strong>Statistiche.</strong> Cloudflare Web Analytics (Cloudflare, Inc., USA) conta le visite in forma aggregata: pagine aperte, sito di provenienza, tipo di browser e dispositivo, paese, velocità di caricamento. Non usa cookie né salva identificativi sul dispositivo e non serve a riconoscere il singolo visitatore; l’autore vede solo dati aggregati. Base giuridica: legittimo interesse a capire come viene usato il sito (art. 6, par. 1, lett. f GDPR). Puoi opporti in qualsiasi momento scrivendo all’autore o bloccando lo script con un’estensione del browser. La versione a file unico usata senza Internet non invia statistiche.</li></ul><h4>Collegamento fra dispositivi (Connect)</h4><p>Il collegamento è facoltativo e lo attiva il tarologo. Per trovare l’altro dispositivo e aprire la connessione diretta (WebRTC), il browser contatta servizi gestiti da terzi, che ricevono l’indirizzo IP e i dati tecnici necessari: relay pubblici della rete Nostr e tracker WebTorrent (gestiti da terzi in vari Paesi), il server pubblico PeerJS (0.peerjs.com), server STUN di Google LLC e di Cloudflare, Inc. e, solo se la rete lo richiede, il relay TURN Open Relay (Metered). Carte, classificazione, tavolo e chat passano direttamente fra i due dispositivi su un canale cifrato (DTLS); ciascun dispositivo vede l’indirizzo IP dell’altro. Base giuridica: esecuzione della richiesta di collegamento (art. 6, par. 1, lett. b GDPR).</p><h4>Trasferimenti fuori dall’Unione europea</h4><p>GitHub, Cloudflare e Google hanno sede negli Stati Uniti e aderiscono all’EU-U.S. Data Privacy Framework, riconosciuto adeguato dalla Commissione europea con decisione del 10 luglio 2023 (art. 45 GDPR). Per i relay pubblici Nostr e WebTorrent gestiti da terzi non è possibile garantire la sede né una decisione di adeguatezza: per questo il collegamento è facoltativo e non serve per usare il Corso o il Laboratorio.</p><h4>Sedute con persone reali</h4><p>Se usi l’app con consultanti reali, sei tu il titolare dei dati che inserisci e che scambi con loro: a te spettano l’informativa al consultante e, se necessario, il suo consenso. Il contenuto di una seduta può riguardare la vita privata o la salute (categorie particolari di dati, art. 9 GDPR): usa pseudonimi e dati fittizi, proteggi i file esportati e non condividerli senza necessità.</p><h4>Servizi esterni che scegli tu</h4><p>I prompt copiati per un servizio di intelligenza artificiale, la trascrizione vocale del browser o di servizi esterni e le pagine di Wikimedia Commons seguono le condizioni di quei servizi. L’app non li contatta da sola.</p><h4>Conservazione</h4><p>L’autore non conserva dati delle sedute. I dati tecnici di hosting e statistiche sono conservati da GitHub e Cloudflare secondo le rispettive politiche.</p><h4>I tuoi diritti</h4><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati e opporti al trattamento (artt. 15–22 GDPR) scrivendo a <a href="mailto:info@tarocchiproiettivi.it">info@tarocchiproiettivi.it</a>. Puoi proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>). Non ci sono decisioni automatizzate né profilazione. Fornire dati non è obbligatorio: l’app funziona anche con dati fittizi.</p><p>Versione online: <a href="https://www.tarocchiproiettivi.it/privacy.html" target="_blank" rel="noopener noreferrer">www.tarocchiproiettivi.it/privacy.html</a></p></section><section class="c232-section"><h3>Note legali</h3><p>© 2026 Luciano Maiorano. Testi del Corso, struttura del metodo, codice originale e interfaccia dell’app: tutti i diritti riservati (legge 22 aprile 1941, n. 633). Sono vietate la riproduzione e la distribuzione non autorizzate, salvi gli usi consentiti dalla legge.</p><p>Fanno eccezione: le immagini delle 22 carte, distribuite con licenza Creative Commons CC BY-SA 4.0 come indicato nelle Fonti; le componenti software di terzi, ciascuna con la propria licenza riportata integralmente nell’app. I tre manuali sono opere dell’autore con i crediti indicati nei frontespizi; le immagini generate con DALL·E sono dichiarate nelle note editoriali dei volumi.</p><p>I contenuti hanno finalità didattiche ed esplorative. Non sono prestazioni sanitarie o psicologiche, non hanno valore diagnostico né predittivo e non sostituiscono il parere di un professionista.</p></section><footer class="c234-credits-footer" aria-label="Autore, anno e versione">
  <span>Corso di Tarocchi Proiettivi · <strong>Luciano Maiorano</strong> · 2026</span>
  <span><a href="mailto:info@tarocchiproiettivi.it">info@tarocchiproiettivi.it</a></span>
  <span>Versione 3.22</span>
