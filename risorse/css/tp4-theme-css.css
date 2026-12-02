@@ -650,3 +650,45 @@ html body[data-edition="desktop"] #desktop-notepad>.lab395-aside-header .lab437-
 html body[data-edition="desktop"] #desktop-notepad>.lab395-aside-header{height:auto!important;max-height:none!important;flex:none!important;align-items:center!important;overflow:visible!important}
 /* Mappa 3D nella colonna del Tavolo desktop: sfere più grandi, testo leggibile */
 html body.lab317-table-map #desktop-notepad .lab317-inline .lab312-orbit-node:not(#tp-a){width:78px!important;height:78px!important;padding:6px!important;gap:1px!important}
+
+/* ==========================================================================
+   26. CONNECT · CONSULTANTE — Questionario delle carte importanti
+   ========================================================================== */
+body[data-edition="connect"] .tpq-page{display:flex;flex-direction:column;gap:12px;padding:14px 14px 22px;max-width:720px;margin:0 auto;color:var(--ink,#203e34)}
+body[data-edition="connect"] .tpq-wait{margin:12vh auto 0;max-width:460px;text-align:center}
+body[data-edition="connect"] .tpq-wait h1,body[data-edition="connect"] .tpq-head h1{font:400 26px/1.2 Georgia,serif;margin:4px 0;color:var(--green,#0d493f)}
+body[data-edition="connect"] .tpq-wait p{font-size:15px;line-height:1.5;color:var(--muted,#5d695f)}
+body[data-edition="connect"] .tpq-head{text-align:center}
+body[data-edition="connect"] .tpq-head span{font-size:13px;font-weight:650;color:var(--muted,#5d695f)}
+body[data-edition="connect"] .tpq-head small{display:block;font-size:12px;color:var(--muted,#5d695f)}
+body[data-edition="connect"] .tpq-card{display:flex;justify-content:center}
+body[data-edition="connect"] .tpq-img{height:clamp(170px,30vh,300px);width:auto;border-radius:8px;box-shadow:0 6px 18px rgba(23,63,51,.18)}
+body[data-edition="connect"] .tpq-q{background:#fffdf7;border:1px solid var(--line,#d6ddca);border-radius:12px;padding:12px}
+body[data-edition="connect"] .tpq-q h3{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px;font-size:16px;line-height:1.4;font-weight:650}
+body[data-edition="connect"] .tpq-q h3>span{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green,#0d493f);color:#fff;font-size:12px}
+body[data-edition="connect"] .tpq-hint,body[data-edition="connect"] .tpq-peer{margin:0 0 8px;font-size:12.5px;color:var(--muted,#5d695f)}
+body[data-edition="connect"] .tpq-options{display:grid;gap:6px}
+body[data-edition="connect"] .tpq-choice{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--line,#d6ddca);border-radius:10px;background:#fff;font-size:15px;line-height:1.35;cursor:pointer}
+body[data-edition="connect"] .tpq-choice input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--green,#0d493f)}
+body[data-edition="connect"] .tpq-choice:has(input:checked){border-color:var(--green,#0d493f);background:#eef4ec}
+body[data-edition="connect"] .tpq-q textarea{width:100%;box-sizing:border-box;font:15px/1.45 inherit;padding:9px;border:1px solid #bacab0;border-radius:8px;background:#fff;resize:vertical}
+body[data-edition="connect"] .tpq-note{margin-top:8px}
+body[data-edition="connect"] .tpq-note summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--green,#0d493f);padding:6px 0}
+body[data-edition="connect"] .tpq-nav{display:flex;gap:10px;justify-content:space-between;position:sticky;bottom:0;padding:10px 0 2px;background:linear-gradient(transparent,var(--paper,#f6f1e4) 30%)}
+body[data-edition="connect"] .tpq-nav .btn{flex:1}
+
+/* ==========================================================================
+   27. INDICATORE DEL COLLEGAMENTO — nel banner in alto: servizio e millisecondi
+   ========================================================================== */
+#tp-conn-method{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;max-width:100%;padding:2px 8px;border-radius:999px;font:600 11px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(16,46,37,.9);color:#f3ead6;border:1px solid rgba(227,200,142,.5);pointer-events:none;font-variant-numeric:tabular-nums}
+#tp-conn-method[hidden]{display:none!important}
+#tp-conn-method::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#e3c88e}
+#tp-conn-method[data-state="connected"]::before{background:#7fd49b}
+#tp-conn-method[data-state="failed"]::before{background:#e0796f}
+#tp-conn-method.tp-conn-float{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:2147483000}
+#tp-conn-method.tp-conn-after{margin-left:6px;vertical-align:middle;max-width:46vw}
+#tp-conn-method.tp-conn-gap{flex:0 1 auto;min-width:0;margin:0 6px;align-self:center}
+#tp-conn-method.tp-conn-brand{align-self:center;margin-top:2px;padding:1px 8px}
+.desktop-brand.tp-conn-brand>small{display:none!important}
+#tp-conn-method.tp-conn-in{position:absolute;top:10px;left:50%;transform:translateX(-50%)}
+#join-screen .join-brand:has(#tp-conn-method){position:relative}
