@@ -185,6 +185,36 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+/* 3.22-tp22 — Selettore: pulsante "Installa sul computer" sotto l'interruttore della sessione,
+   attivo solo quando il browser offre l'installazione. */
+(function(){
+ if(!document.querySelector||window===window.top)return;
+ var tries=0;
+ var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5m-2.5-2.5L12 12l2.5-2.5"/></svg>';
+ var MSG={available:'Si apre in una finestra sua, dal Dock o dalla barra delle applicazioni · funziona anche senza Internet · si aggiorna da sola · le sedute restano sul tuo computer.',
+  installed:'Tarocchi Proiettivi è già installata su questo dispositivo.',
+  file:'Stai usando il file scaricato. Per installare l’app apri www.tarocchiproiettivi.it con Chrome o Edge.',
+  ios:'Su iPhone e iPad: tocca Condividi e poi «Aggiungi alla schermata Home».',
+  unavailable:'Questo browser non offre l’installazione. Usa Chrome o Edge su computer per installarla.'};
+ function start(){
+  var host=null;try{host=parent.__TPINSTALL?parent:null}catch(e){}
+  var foot=document.querySelector('.role-footer'),res=foot&&foot.querySelector('.tp-resume');
+  if(!host||!res){if(++tries<60)setTimeout(start,200);return}
+  if(foot.querySelector('.tp-install'))return;
+  var I=host.__TPINSTALL,box=document.createElement('div');box.className='tp-install';
+  box.innerHTML='<button type="button" class="tp-install-btn" aria-describedby="tp-install-info">'+ICO+'<span>Installa sul computer</span></button><p class="tp-install-info" id="tp-install-info"></p>';
+  res.appendChild(box);
+  var b=box.querySelector('button'),lab=b.querySelector('span'),info=box.querySelector('p');
+  function paint(){var st=I.state();box.dataset.state=st;b.disabled=st!=='available';
+   var mob=false;try{mob=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820}catch(e){}
+   lab.textContent=st==='installed'?'App installata':(mob?'Installa sul telefono':'Installa sul computer');
+   info.textContent=(mob&&st==='available')?'Si apre dalla schermata Home a tutto schermo · funziona anche senza Internet · si aggiorna da sola · le sedute restano sul dispositivo.':(MSG[st]||MSG.unavailable)}
+  b.addEventListener('click',function(){b.disabled=true;I.prompt().then(paint)});
+  host.addEventListener('tp-install-change',paint);paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
 /* 3.22-tp13 — Tavolo desktop, colonna destra: Quaderno multimediale, Mappa 3D e Chat della seduta
    sono tutti richiudibili e impilati uno sotto l'altro. Chi è chiuso diventa una barra, chi è aperto
    si prende lo spazio libero. */
@@ -6727,6 +6757,36 @@ window.CorsoTable263={close,show,showLaboratoryRoute,open:openExplicit,get mode(
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+/* 3.22-tp22 — Selettore: pulsante "Installa sul computer" sotto l'interruttore della sessione,
+   attivo solo quando il browser offre l'installazione. */
+(function(){
+ if(!document.querySelector||window===window.top)return;
+ var tries=0;
+ var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M12 7v5m-2.5-2.5L12 12l2.5-2.5"/></svg>';
+ var MSG={available:'Si apre in una finestra sua, dal Dock o dalla barra delle applicazioni · funziona anche senza Internet · si aggiorna da sola · le sedute restano sul tuo computer.',
+  installed:'Tarocchi Proiettivi è già installata su questo dispositivo.',
+  file:'Stai usando il file scaricato. Per installare l’app apri www.tarocchiproiettivi.it con Chrome o Edge.',
+  ios:'Su iPhone e iPad: tocca Condividi e poi «Aggiungi alla schermata Home».',
+  unavailable:'Questo browser non offre l’installazione. Usa Chrome o Edge su computer per installarla.'};
+ function start(){
+  var host=null;try{host=parent.__TPINSTALL?parent:null}catch(e){}
+  var foot=document.querySelector('.role-footer'),res=foot&&foot.querySelector('.tp-resume');
+  if(!host||!res){if(++tries<60)setTimeout(start,200);return}
+  if(foot.querySelector('.tp-install'))return;
+  var I=host.__TPINSTALL,box=document.createElement('div');box.className='tp-install';
+  box.innerHTML='<button type="button" class="tp-install-btn" aria-describedby="tp-install-info">'+ICO+'<span>Installa sul computer</span></button><p class="tp-install-info" id="tp-install-info"></p>';
+  res.appendChild(box);
+  var b=box.querySelector('button'),lab=b.querySelector('span'),info=box.querySelector('p');
+  function paint(){var st=I.state();box.dataset.state=st;b.disabled=st!=='available';
+   var mob=false;try{mob=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820}catch(e){}
+   lab.textContent=st==='installed'?'App installata':(mob?'Installa sul telefono':'Installa sul computer');
+   info.textContent=(mob&&st==='available')?'Si apre dalla schermata Home a tutto schermo · funziona anche senza Internet · si aggiorna da sola · le sedute restano sul dispositivo.':(MSG[st]||MSG.unavailable)}
+  b.addEventListener('click',function(){b.disabled=true;I.prompt().then(paint)});
+  host.addEventListener('tp-install-change',paint);paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
 /* 3.22-tp13 — Tavolo desktop, colonna destra: Quaderno multimediale, Mappa 3D e Chat della seduta
    sono tutti richiudibili e impilati uno sotto l'altro. Chi è chiuso diventa una barra, chi è aperto
    si prende lo spazio libero. */
@@ -6871,6 +6931,34 @@ window.CorsoTable263={close,show,showLaboratoryRoute,open:openExplicit,get mode(
      if(t<80)setTimeout(wait,250)})()})}
    return r};
  })();
+})();
+
+/* 3.22-tp22 — Installazione come app: l'evento del browser arriva alla finestra principale (anche prima
+   che la pagina di avvio scriva l'app: lo conserva in window.__tpBIP). Il selettore lo legge da qui. */
+(function(){
+ 'use strict';
+ if(window!==window.top||window.__TPINSTALL)return;
+ var evt=window.__tpBIP||null,done=false;
+ function standalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true}catch(e){return false}}
+ function ios(){var u=navigator.userAgent||'';return /iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+ function state(){
+  if(done||standalone())return 'installed';
+  if(evt)return 'available';
+  if(location.protocol==='file:')return 'file';
+  if(ios())return 'ios';
+  return 'unavailable';
+ }
+ function emit(){try{window.dispatchEvent(new CustomEvent('tp-install-change',{detail:state()}))}catch(e){}}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;window.__tpBIP=e;emit()});
+ window.addEventListener('appinstalled',function(){done=true;evt=null;window.__tpBIP=null;emit()});
+ window.__TPINSTALL={state:state,
+  prompt:function(){
+   if(!evt)return Promise.resolve('unavailable');
+   var e=evt;evt=null;window.__tpBIP=null;
+   return Promise.resolve(e.prompt()).then(function(){return e.userChoice}).then(function(c){
+    if(c&&c.outcome==='accepted')done=true;emit();return c&&c.outcome||'dismissed'}).catch(function(){emit();return 'error'});
+  }};
+ setTimeout(emit,0);
 })();
 </script><script id="tp4-theme-apply">window.__TP4_APPLY();</script>
 </body></html>
