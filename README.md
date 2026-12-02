@@ -18,3 +18,14 @@ Aperto con doppio clic dal computer il browser blocca la lettura dei file.
 Pubblicazione: carica tutto il contenuto della cartella nella radice del repository,
 poi Settings → Pages → Deploy from a branch → `main` / `(root)`.
 Il file `.nojekyll` evita l'elaborazione Jekyll.
+
+## App installabile
+
+Il sito è anche un'app installabile su computer (e telefono) e funziona senza rete dopo il primo avvio.
+
+- Chrome / Edge: icona "Installa" nella barra degli indirizzi, oppure menu ⋮ → "Installa Tarocchi Proiettivi".
+- Safari su Mac: File → "Aggiungi al Dock".
+
+File coinvolti: `manifest.webmanifest` (nome, icone, colori), `sw.js` (copia locale dei file, aggiornamento automatico),
+`favicon.ico`, `risorse/icone/`. `index.html` è la pagina d'avvio: scarica i file di `risorse/`
+(con `risorse/app.html` come struttura) e apre l'app.
