@@ -712,3 +712,13 @@ body[data-edition="connect"] .tpq-nav .btn{flex:1}
 .tp-install-btn:disabled{background:transparent;color:#173f33;border-color:rgba(23,63,51,.3);opacity:.55;cursor:default}
 .tp-install[data-state="installed"] .tp-install-btn:disabled{opacity:.8}
 .tp-install-info{margin:0;font:12px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#6b6b57;max-width:44ch}
+
+/* 30 — Splash: scelta della lingua */
+.tp-lang{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 14px}
+.tp-lang-label{font:600 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:#6b6b57}
+.tp-lang-seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(23,63,51,.08);border:1px solid rgba(23,63,51,.16)}
+.tp-lang-seg button{min-width:48px;min-height:30px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#173f33;font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.tp-lang-seg button[aria-checked="true"]{background:#173f33;color:#f6eedd}
+.tp-lang-seg button:focus-visible{outline:2px solid #b8892e;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.tp-lang-seg button[aria-checked="false"]:hover{background:rgba(23,63,51,.12)}}
+html[lang="en"] .lab395-side-pad:empty:before,html[lang="en"] .lab217-pad:empty:before{content:'Write your notes here…'}
