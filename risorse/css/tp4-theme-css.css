@@ -539,8 +539,8 @@ html body[data-edition] .board-ink-tools .board-ink-buttons>.btn:not(.lab439-too
 }
 
 /* Sfere della Mappa 3D del Tavolo: si allargano quanto serve, le parole restano intere */
-html body .lab312-orbit-node:not(#tp-a){width:auto!important;min-width:64px!important;max-width:124px!important;height:auto!important;min-height:58px!important;padding:7px 10px!important;border-radius:16px!important}
-html body .lab312-orbit-node:not(#tp-a) strong{font:700 11px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important;text-align:center!important}
+html body .lab312-orbit-node:not(#tp-a){min-width:0!important;max-width:none!important;min-height:0!important;aspect-ratio:1!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;box-sizing:border-box!important;overflow:hidden!important}
+html body .lab312-orbit-node:not(#tp-a) strong{max-width:100%!important;font:700 var(--tp-sf,10.5px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important;text-align:center!important}
 html body .lab312-orbit-node:not(#tp-a) small{font:600 10px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif!important;white-space:nowrap!important}
 /* Mappa Viva del Laboratorio */
 html body .lab413-node-title:not(#tp-a){overflow-wrap:normal!important;word-break:normal!important;hyphens:manual!important;max-width:92px!important;-webkit-line-clamp:3!important;line-clamp:3!important}
@@ -648,3 +648,5 @@ html body[data-edition="desktop"] #desktop-notepad>.lab395-aside-header>div:firs
 html body[data-edition="desktop"] #desktop-notepad>.lab395-aside-header .lab437-editor-head-actions{gap:4px!important;flex-wrap:nowrap}
 html body[data-edition="desktop"] #desktop-notepad>.lab395-aside-header .lab437-editor-head-actions>:is(a,button):not(.tp-col-fold){padding-inline:7px!important}
 html body[data-edition="desktop"] #desktop-notepad>.lab395-aside-header{height:auto!important;max-height:none!important;flex:none!important;align-items:center!important;overflow:visible!important}
+/* Mappa 3D nella colonna del Tavolo desktop: sfere più grandi, testo leggibile */
+html body.lab317-table-map #desktop-notepad .lab317-inline .lab312-orbit-node:not(#tp-a){width:78px!important;height:78px!important;padding:6px!important;gap:1px!important}

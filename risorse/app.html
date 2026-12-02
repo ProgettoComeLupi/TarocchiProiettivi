@@ -104,6 +104,87 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+/* 3.22-tp13 — scala tipografica dei comandi (12 / 13,5 / 15 px) e un solo pulsante secondario chiaro.
+   Legge lo stile reale di ogni comando e lo aggancia al gradino più vicino; si ricalcola se cambiano
+   tema o larghezza. Tavolo e Lavagna su schermi stretti restano esclusi. */
+(function(){
+ var EXCL='.table-page,.free-table,.tool-board,.tool-board-scroll,.board-ink-float,.board-ink-tools,.board-ink-popup';
+ var SKIP='.tp-close,header.desktop-header *,.arcana-source,.free-table-card,.lab312-orbit-node,[data-lab413-node],.native-orbit-node,.icon-btn,.tp-dialog *,#tp290-selector-frame';
+ var FS=['tp-fs-12','tp-fs-135','tp-fs-15'];
+ function key(){var b=document.body,h=document.documentElement;return (b.getAttribute('data-theme')||'')+'|'+(h.getAttribute('data-theme')||'')+'|'+/dark/.test(b.className+' '+h.className)+'|'+(innerWidth<900?'n':'w')+'|'+(innerWidth<700?'s':'l')}
+ function lum(c){var m=c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);if(!m)return null;if(m[4]!==undefined&&+m[4]<.6)return null;return (0.2126*m[1]+0.7152*m[2]+0.0722*m[3])/255}
+ function apply(el,k){
+  if(el.getAttribute('data-tp-k')===k)return;
+  // ripristina lo stile naturale prima di misurare
+  var had=false;for(var i=0;i<FS.length;i++)if(el.classList.contains(FS[i])){el.classList.remove(FS[i]);had=true}
+  if(el.classList.contains('tp-sec')){el.classList.remove('tp-sec');had=true}
+  var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);
+  if(fs>=11&&fs<=16){el.classList.add(fs<12.75?FS[0]:fs<14.25?FS[1]:FS[2])}
+  if(/\b(secondary)\b/.test(el.className)){var L=lum(cs.backgroundColor);if(L!==null&&L>.86)el.classList.add('tp-sec')}
+  el.setAttribute('data-tp-k',k);
+ }
+ function run(){
+  var k=key(),narrow=innerWidth<900,list=document.querySelectorAll('button,summary,a.btn,[role=button]');
+  for(var i=0;i<list.length;i++){var el=list[i];
+   if(el.matches(SKIP))continue;if(narrow&&el.closest(EXCL))continue;
+   apply(el,k)}
+ }
+ var q=false;function later(){if(q)return;q=true;setTimeout(function(){q=false;try{run()}catch(e){}},200)}
+ function start(){if(!document.body)return;try{run()}catch(e){}
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['data-theme','class']});
+  addEventListener('resize',later)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* 3.22-tp11 — Selettore: interruttore "Recupera l'ultima sessione" in fondo alla schermata. */
+(function(){
+ if(!document.querySelector||window===window.top)return;
+ var host=null,tries=0;
+ function start(){
+  if(!document.querySelector('[data-start-role]'))return;
+  try{host=parent.__TPRESUME?parent:null}catch(e){host=null}
+  var R=host&&host.__TPRESUME;if(!R){if(++tries<60)setTimeout(start,200);return}
+  var foot=document.querySelector('.role-footer');if(!foot||foot.querySelector('.tp-resume'))return;
+  var old=[].slice.call(foot.querySelectorAll('p')).find(function(p){return /Carica JSON/.test(p.textContent)});
+  var box=document.createElement('div');box.className='tp-resume';
+  box.innerHTML='<label class="tp-resume-switch"><input type="checkbox" role="switch" id="tp-resume-toggle" aria-describedby="tp-resume-info"><span class="tp-rocker" aria-hidden="true"><span class="tp-rocker-off">No</span><span class="tp-rocker-on">Sì</span></span><span class="tp-resume-label">Recupera l’ultima sessione</span></label><p class="tp-resume-info" id="tp-resume-info" aria-live="polite">Controllo la memoria del dispositivo…</p><button type="button" class="tp-resume-forget" hidden>Elimina la copia dal dispositivo</button>';
+  if(old)old.replaceWith(box);else foot.appendChild(box);
+  var inp=box.querySelector('input'),info=box.querySelector('.tp-resume-info'),del=box.querySelector('.tp-resume-forget');
+  var fmt=function(ms){try{return new Date(ms).toLocaleString('it-IT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+  var num=function(n){try{return Number(n).toLocaleString('it-IT')}catch(e){return String(n)}};
+  var data=null;
+  function paint(){
+   var on=R.recovered||R.wantLab;inp.checked=!!on;inp.disabled=!data||!data.any;del.hidden=!data||!data.any;
+   box.dataset.on=on?'1':'0';
+   if(!data||!data.any){info.textContent='Nessuna sessione precedente su questo dispositivo. Le sedute si riaprono anche con Carica JSON.';return}
+   var parts=[];if(data.course)parts.push('Corso');if(data.lab)parts.push('Laboratorio');
+   if(!on){info.textContent='Ultima sessione: '+fmt(data.at)+' · '+parts.join(' e ')+'. Attiva per riprenderla.';return}
+   var d=[];
+   if(data.course){var c=data.course,cs=[];if(c.lessons)cs.push(c.lessons+(c.lessons===1?' lezione vista':' lezioni viste'));if(c.classified)cs.push(c.classified+' Arcani classificati');d.push('Corso ripristinato'+(cs.length?': '+cs.join(', '):'')+'.')}
+   if(data.lab){var s=data.lab.summary||{},ls=[];if(s.name)ls.push('«'+s.name+'»');if(s.cards)ls.push(s.cards+(s.cards===1?' carta':' carte')+' sul Tavolo');if(s.classified)ls.push(s.classified+' classificate');if(s.notes)ls.push('appunti '+num(s.notes)+' caratteri');
+    d.push('Laboratorio: '+(s.sessions>1?s.sessions+' sedute, ultima ':'seduta ')+((s.name?'':'senza nome, ')+ls.join(', ')||'senza titolo')+'. Si riapre entrando nel Laboratorio per Tarologo.')}
+   info.textContent=fmt(data.at)+' — '+d.join(' ');
+  }
+  R.info().then(function(x){data=x;paint()}).catch(function(){data=null;paint()});
+  inp.addEventListener('change',function(){
+   if(inp.checked){
+    if(data&&data.course&&!R.recovered){info.textContent='Ripristino in corso…';inp.disabled=true;if(!R.restoreCourse()){inp.checked=false;inp.disabled=false;paint()}return}
+    R.wantLab=true;try{host.sessionStorage.setItem('tp.want-lab','1')}catch(e){}paint();
+   }else{
+    if(R.recovered){info.textContent='Ripartenza da zero…';inp.disabled=true;R.cancel();return}
+    R.wantLab=false;try{host.sessionStorage.removeItem('tp.want-lab')}catch(e){}paint();
+   }
+  });
+  del.addEventListener('click',function(){
+   var ask=host.__TP8&&host.__TP8.confirm?host.__TP8.confirm('La copia dell’ultima sessione verrà eliminata da questo dispositivo. I file JSON esportati non vengono toccati.',{title:'Eliminare la copia?',danger:true,ok:'Elimina'}):Promise.resolve(confirm('Eliminare la copia dell’ultima sessione?'));
+   Promise.resolve(ask).then(function(ok){if(!ok)return;R.forget().then(function(){return R.info()}).then(function(x){data=x;R.wantLab=false;paint()})});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
 /* 3.22-tp13 — Tavolo desktop, colonna destra: Quaderno multimediale, Mappa 3D e Chat della seduta
    sono tutti richiudibili e impilati uno sotto l'altro. Chi è chiuso diventa una barra, chi è aperto
    si prende lo spazio libero. */
@@ -173,6 +254,26 @@
  },true);
  window.addEventListener('resize',function(){apply()});
  function start(){apply();setInterval(poll,500)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* 3.22-tp14 — Mappe 3D: le sfere sono cerchi; se una parola è più larga della sfera
+   si riduce il carattere di quella sola sfera, senza spezzare la parola. */
+(function(){
+ if(window.__TP14SPH)return;window.__TP14SPH=1;
+ var cv=document.createElement('canvas').getContext('2d');
+ function fit(){
+  var ns=document.querySelectorAll('.lab312-orbit-node');
+  for(var i=0;i<ns.length;i++){var n=ns[i],s=n.querySelector('strong');if(!s)continue;
+   var txt=s.textContent.trim(),sig=txt+'|'+n.clientWidth;if(n.__tpFit===sig)continue;
+   s.style.removeProperty('font-size');
+   var cs=getComputedStyle(s),fs=parseFloat(cs.fontSize)||10,words=txt.split(/\s+/),inner=n.clientWidth*(words.length>=3?0.64:0.76);if(inner<=0)continue;
+   cv.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+   var w=0;txt.split(/\s+/).forEach(function(x){w=Math.max(w,cv.measureText(x).width)});
+   if(w>inner)s.style.setProperty('font-size',Math.max(7,Math.floor(fs*inner/w*10)/10)+'px','important');
+   n.__tpFit=sig;}
+ }
+ function start(){fit();setInterval(fit,600)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script><script id="tp4-theme-boot">(()=>{'use strict';const css=()=>document.getElementById("tp4-theme-css").textContent;window.__TP4_THEME_TAG=()=>'<style id="tp4-theme">'+css()+'</style><script id="tp4-frame-js">'+document.getElementById("tp4-frame-js").textContent+'</'+'script>';window.__TP4_SPLASH=html=>{const i=html.indexOf("</head>");return i<0?html:html.slice(0,i)+window.__TP4_THEME_TAG()+html.slice(i)};window.__TP4_APPLY=()=>{let s=document.getElementById("tp4-theme");if(!s){s=document.createElement("style");s.id="tp4-theme";s.textContent=css()}document.body.append(s)};})();</script>
@@ -6375,6 +6476,87 @@ window.CorsoTable263={close,show,showLaboratoryRoute,open:openExplicit,get mode(
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+/* 3.22-tp13 — scala tipografica dei comandi (12 / 13,5 / 15 px) e un solo pulsante secondario chiaro.
+   Legge lo stile reale di ogni comando e lo aggancia al gradino più vicino; si ricalcola se cambiano
+   tema o larghezza. Tavolo e Lavagna su schermi stretti restano esclusi. */
+(function(){
+ var EXCL='.table-page,.free-table,.tool-board,.tool-board-scroll,.board-ink-float,.board-ink-tools,.board-ink-popup';
+ var SKIP='.tp-close,header.desktop-header *,.arcana-source,.free-table-card,.lab312-orbit-node,[data-lab413-node],.native-orbit-node,.icon-btn,.tp-dialog *,#tp290-selector-frame';
+ var FS=['tp-fs-12','tp-fs-135','tp-fs-15'];
+ function key(){var b=document.body,h=document.documentElement;return (b.getAttribute('data-theme')||'')+'|'+(h.getAttribute('data-theme')||'')+'|'+/dark/.test(b.className+' '+h.className)+'|'+(innerWidth<900?'n':'w')+'|'+(innerWidth<700?'s':'l')}
+ function lum(c){var m=c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);if(!m)return null;if(m[4]!==undefined&&+m[4]<.6)return null;return (0.2126*m[1]+0.7152*m[2]+0.0722*m[3])/255}
+ function apply(el,k){
+  if(el.getAttribute('data-tp-k')===k)return;
+  // ripristina lo stile naturale prima di misurare
+  var had=false;for(var i=0;i<FS.length;i++)if(el.classList.contains(FS[i])){el.classList.remove(FS[i]);had=true}
+  if(el.classList.contains('tp-sec')){el.classList.remove('tp-sec');had=true}
+  var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);
+  if(fs>=11&&fs<=16){el.classList.add(fs<12.75?FS[0]:fs<14.25?FS[1]:FS[2])}
+  if(/\b(secondary)\b/.test(el.className)){var L=lum(cs.backgroundColor);if(L!==null&&L>.86)el.classList.add('tp-sec')}
+  el.setAttribute('data-tp-k',k);
+ }
+ function run(){
+  var k=key(),narrow=innerWidth<900,list=document.querySelectorAll('button,summary,a.btn,[role=button]');
+  for(var i=0;i<list.length;i++){var el=list[i];
+   if(el.matches(SKIP))continue;if(narrow&&el.closest(EXCL))continue;
+   apply(el,k)}
+ }
+ var q=false;function later(){if(q)return;q=true;setTimeout(function(){q=false;try{run()}catch(e){}},200)}
+ function start(){if(!document.body)return;try{run()}catch(e){}
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['data-theme','class']});
+  addEventListener('resize',later)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* 3.22-tp11 — Selettore: interruttore "Recupera l'ultima sessione" in fondo alla schermata. */
+(function(){
+ if(!document.querySelector||window===window.top)return;
+ var host=null,tries=0;
+ function start(){
+  if(!document.querySelector('[data-start-role]'))return;
+  try{host=parent.__TPRESUME?parent:null}catch(e){host=null}
+  var R=host&&host.__TPRESUME;if(!R){if(++tries<60)setTimeout(start,200);return}
+  var foot=document.querySelector('.role-footer');if(!foot||foot.querySelector('.tp-resume'))return;
+  var old=[].slice.call(foot.querySelectorAll('p')).find(function(p){return /Carica JSON/.test(p.textContent)});
+  var box=document.createElement('div');box.className='tp-resume';
+  box.innerHTML='<label class="tp-resume-switch"><input type="checkbox" role="switch" id="tp-resume-toggle" aria-describedby="tp-resume-info"><span class="tp-rocker" aria-hidden="true"><span class="tp-rocker-off">No</span><span class="tp-rocker-on">Sì</span></span><span class="tp-resume-label">Recupera l’ultima sessione</span></label><p class="tp-resume-info" id="tp-resume-info" aria-live="polite">Controllo la memoria del dispositivo…</p><button type="button" class="tp-resume-forget" hidden>Elimina la copia dal dispositivo</button>';
+  if(old)old.replaceWith(box);else foot.appendChild(box);
+  var inp=box.querySelector('input'),info=box.querySelector('.tp-resume-info'),del=box.querySelector('.tp-resume-forget');
+  var fmt=function(ms){try{return new Date(ms).toLocaleString('it-IT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+  var num=function(n){try{return Number(n).toLocaleString('it-IT')}catch(e){return String(n)}};
+  var data=null;
+  function paint(){
+   var on=R.recovered||R.wantLab;inp.checked=!!on;inp.disabled=!data||!data.any;del.hidden=!data||!data.any;
+   box.dataset.on=on?'1':'0';
+   if(!data||!data.any){info.textContent='Nessuna sessione precedente su questo dispositivo. Le sedute si riaprono anche con Carica JSON.';return}
+   var parts=[];if(data.course)parts.push('Corso');if(data.lab)parts.push('Laboratorio');
+   if(!on){info.textContent='Ultima sessione: '+fmt(data.at)+' · '+parts.join(' e ')+'. Attiva per riprenderla.';return}
+   var d=[];
+   if(data.course){var c=data.course,cs=[];if(c.lessons)cs.push(c.lessons+(c.lessons===1?' lezione vista':' lezioni viste'));if(c.classified)cs.push(c.classified+' Arcani classificati');d.push('Corso ripristinato'+(cs.length?': '+cs.join(', '):'')+'.')}
+   if(data.lab){var s=data.lab.summary||{},ls=[];if(s.name)ls.push('«'+s.name+'»');if(s.cards)ls.push(s.cards+(s.cards===1?' carta':' carte')+' sul Tavolo');if(s.classified)ls.push(s.classified+' classificate');if(s.notes)ls.push('appunti '+num(s.notes)+' caratteri');
+    d.push('Laboratorio: '+(s.sessions>1?s.sessions+' sedute, ultima ':'seduta ')+((s.name?'':'senza nome, ')+ls.join(', ')||'senza titolo')+'. Si riapre entrando nel Laboratorio per Tarologo.')}
+   info.textContent=fmt(data.at)+' — '+d.join(' ');
+  }
+  R.info().then(function(x){data=x;paint()}).catch(function(){data=null;paint()});
+  inp.addEventListener('change',function(){
+   if(inp.checked){
+    if(data&&data.course&&!R.recovered){info.textContent='Ripristino in corso…';inp.disabled=true;if(!R.restoreCourse()){inp.checked=false;inp.disabled=false;paint()}return}
+    R.wantLab=true;try{host.sessionStorage.setItem('tp.want-lab','1')}catch(e){}paint();
+   }else{
+    if(R.recovered){info.textContent='Ripartenza da zero…';inp.disabled=true;R.cancel();return}
+    R.wantLab=false;try{host.sessionStorage.removeItem('tp.want-lab')}catch(e){}paint();
+   }
+  });
+  del.addEventListener('click',function(){
+   var ask=host.__TP8&&host.__TP8.confirm?host.__TP8.confirm('La copia dell’ultima sessione verrà eliminata da questo dispositivo. I file JSON esportati non vengono toccati.',{title:'Eliminare la copia?',danger:true,ok:'Elimina'}):Promise.resolve(confirm('Eliminare la copia dell’ultima sessione?'));
+   Promise.resolve(ask).then(function(ok){if(!ok)return;R.forget().then(function(){return R.info()}).then(function(x){data=x;R.wantLab=false;paint()})});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
 /* 3.22-tp13 — Tavolo desktop, colonna destra: Quaderno multimediale, Mappa 3D e Chat della seduta
    sono tutti richiudibili e impilati uno sotto l'altro. Chi è chiuso diventa una barra, chi è aperto
    si prende lo spazio libero. */
@@ -6444,6 +6626,26 @@ window.CorsoTable263={close,show,showLaboratoryRoute,open:openExplicit,get mode(
  },true);
  window.addEventListener('resize',function(){apply()});
  function start(){apply();setInterval(poll,500)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* 3.22-tp14 — Mappe 3D: le sfere sono cerchi; se una parola è più larga della sfera
+   si riduce il carattere di quella sola sfera, senza spezzare la parola. */
+(function(){
+ if(window.__TP14SPH)return;window.__TP14SPH=1;
+ var cv=document.createElement('canvas').getContext('2d');
+ function fit(){
+  var ns=document.querySelectorAll('.lab312-orbit-node');
+  for(var i=0;i<ns.length;i++){var n=ns[i],s=n.querySelector('strong');if(!s)continue;
+   var txt=s.textContent.trim(),sig=txt+'|'+n.clientWidth;if(n.__tpFit===sig)continue;
+   s.style.removeProperty('font-size');
+   var cs=getComputedStyle(s),fs=parseFloat(cs.fontSize)||10,words=txt.split(/\s+/),inner=n.clientWidth*(words.length>=3?0.64:0.76);if(inner<=0)continue;
+   cv.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+   var w=0;txt.split(/\s+/).forEach(function(x){w=Math.max(w,cv.measureText(x).width)});
+   if(w>inner)s.style.setProperty('font-size',Math.max(7,Math.floor(fs*inner/w*10)/10)+'px','important');
+   n.__tpFit=sig;}
+ }
+ function start(){fit();setInterval(fit,600)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 /* 3.22-tp11 — "Ultima sessione": dati del Corso messi da parte all'avvio (clean-start, FIX 9),
