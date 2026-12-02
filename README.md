@@ -29,3 +29,7 @@ Il sito è anche un'app installabile su computer (e telefono) e funziona senza r
 File coinvolti: `manifest.webmanifest` (nome, icone, colori), `sw.js` (copia locale dei file, aggiornamento automatico),
 `favicon.ico`, `risorse/icone/`. `index.html` è la pagina d'avvio: scarica i file di `risorse/`
 (con `risorse/app.html` come struttura) e apre l'app.
+
+## Contatti
+
+info@tarocchiproiettivi.it · https://www.tarocchiproiettivi.it

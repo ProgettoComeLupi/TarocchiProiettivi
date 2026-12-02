@@ -692,3 +692,12 @@ body[data-edition="connect"] .tpq-nav .btn{flex:1}
 .desktop-brand.tp-conn-brand>small{display:none!important}
 #tp-conn-method.tp-conn-in{position:absolute;top:10px;left:50%;transform:translateX(-50%)}
 #join-screen .join-brand:has(#tp-conn-method){position:relative}
+
+/* ==========================================================================
+   28. ANIMAZIONE INIZIALE INTERATTIVA — suggerimento dei gesti
+   ========================================================================== */
+.arcani-intro-hint{display:block;margin-top:10px;font:500 12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#f1e2bd;opacity:.78;transition:opacity .6s ease}
+.arcani-intro-hint.is-used{opacity:0}
+@media (max-width:420px){.arcani-intro-hint{font-size:11px;margin-top:7px}}
+/* scena ingrandita: pulsanti, avanzamento e intestazione restano sopra le carte */
+#arcani-intro #arcani-385-loading,#arcani-intro #arcani-385-enter,#arcani-intro #arcani-intro-skip,#arcani-intro .arcani-intro-header{z-index:20!important}
