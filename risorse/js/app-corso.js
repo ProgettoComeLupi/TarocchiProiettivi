@@ -217,7 +217,7 @@ async function importProgress(file){
 // The PDFs, the extracted page indexes and PDF.js are included in the HTML: no external requests.
 function b64bytes(b64){const raw=atob(b64),out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 let pdfLibPromise=null,activePDF=null,activeBook=null,activePage=1,zoom=1,renderSerial=0,renderTask=null,openSerial=0,opening=false;
-const viewer=$('pdf-dialog');
+const viewer=$('pdf-dialog');window.__TPCR={get book(){return activeBook},get page(){return activePage},set page(v){activePage=v},get pdf(){return activePDF},count:b=>PAGECOUNT[b]||1,open:(b,p)=>openBook(b,p),paint:()=>paintPage(),status:t=>statusText(t)};
 function statusText(txt){$('pdf-status').textContent=txt;}
 function ensurePDFLib(){if(window.pdfjsLib?.getDocument)return Promise.resolve(window.pdfjsLib);if(pdfLibPromise)return pdfLibPromise;
  pdfLibPromise=Promise.resolve().then(()=>{
@@ -235,12 +235,12 @@ function ensurePDFLib(){if(window.pdfjsLib?.getDocument)return Promise.resolve(w
 async function openBook(book,page){if(!ASSETS.manuals[book])return;
  const token=++openSerial;activeBook=book;activePage=clamp(Math.floor(Number(page)||1),1,PAGECOUNT[book]);zoom=1;activePDF=null;
  $('pdf-title').textContent=BOOKS.find(b=>b.id===book).name;$('pdf-page').value=String(activePage);$('pdf-pages').textContent='/ '+PAGECOUNT[book];$('pdf-search-results').replaceChildren();$('pdf-search').value='';
- viewer.showModal();statusText('Caricamento del manuale integrale offline…');renderBookmarks();opening=true;
+ if(!viewer.open)viewer.showModal();renderBookmarks();if(window.__TP24&&window.__TP24.onOpen(book)){state.visited[book]=true;save();void paintPage();return;}statusText('Caricamento del manuale integrale offline…');opening=true;
  try{const lib=await ensurePDFLib();if(openSerial!==token)return;
   const bytes=b64bytes(ASSETS.manuals[book]);const task=lib.getDocument({data:bytes,isEvalSupported:false,useWorkerFetch:false,useWasm:false,useSystemFonts:true,isImageDecoderSupported:false});const pdf=await task.promise;if(openSerial!==token){await pdf.destroy();return;}
   activePDF=pdf;state.visited[book]=true;save();await paintPage();toast('Manuale integrale aperto.');
  }catch(error){if(openSerial===token)statusText('Visualizzazione integrata non disponibile: '+(error?.message||error)+' · Usa PDF nel browser o Salva PDF dalla Biblioteca.');console.error('PDF viewer:',error);}finally{opening=false;}}
-async function paintPage(){if(!activePDF||!viewer.open)return;const doc=activePDF;const turn=++renderSerial;
+async function paintPage(){if(window.__TP24&&window.__TP24.paint())return;if(!activePDF||!viewer.open)return;const doc=activePDF;const turn=++renderSerial;
  const tpOff=doc.numPages===(PAGECOUNT[activeBook]||0)+1?1:0;activePage=clamp(activePage,1,doc.numPages-tpOff);$('pdf-page').value=String(activePage);$('pdf-pages').textContent='/ '+(doc.numPages-tpOff);
  if(renderTask){try{renderTask.cancel();}catch(_){}}
  try{const page=await doc.getPage(activePage+tpOff);if(turn!==renderSerial||!viewer.open)return;
