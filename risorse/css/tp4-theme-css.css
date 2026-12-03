@@ -752,7 +752,7 @@ html[data-lesson-version] .topbar .course17-actions>#tp23-fullscreen svg{width:1
 .tp24-ebook[data-paper="notte"]{--bg:#1d2622;--ink:#e6e0d2;--soft:rgba(230,224,210,.6);--rule:rgba(230,224,210,.16)}
 .tp24-book{max-width:36em;margin:0 auto;padding:18px 20px 40vh;font:400 var(--tp24-size,18px)/1.62 Georgia,'Gelasio','Iowan Old Style',serif;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .tp24-ebook[data-family="sans"] .tp24-book{font-family:var(--tp-sans,system-ui,sans-serif);line-height:1.58}
-.tp24-page{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.tp24-page{display:block}
 .tp24-mark{display:flex;align-items:center;gap:10px;margin:1.4em 0 .7em;color:var(--soft);font:600 12px/1 var(--tp-sans,system-ui,sans-serif);letter-spacing:.02em}
 .tp24-mark::before,.tp24-mark::after{content:"";flex:1;height:1px;background:var(--rule)}
 .tp24-page:first-child .tp24-mark{margin-top:.2em}
@@ -774,3 +774,9 @@ a.tp24-toc:active{opacity:.6}
 #pdf-dialog .tp24-ebook{position:relative}
 @media(max-width:700px){#pdf-dialog[data-tp24="ebook"] #pdf-download{display:none!important}}
 @media(max-width:440px){html[data-lesson-version] .topbar .brand.course15-brand>div{display:none!important}}
+
+/* 1.3.27 — indice a discesa e scorrimento esatto dell'eBook */
+#pdf-dialog .tp24-ebook{overflow-anchor:none}
+#pdf-dialog .tp24-toc-select{max-width:min(46vw,320px);min-height:36px;padding:0 28px 0 10px;border:1px solid var(--tp-line-strong,#c8b993);border-radius:var(--tp-r-sm,8px);background-color:#fff;color:var(--tp-ink,#1d382e);font:500 14px/1.2 var(--tp-sans)}
+#pdf-dialog .tp24-toc-select[hidden]{display:none!important}
+@media(max-width:700px){#pdf-dialog .tp24-toc-select{order:10;flex:1 1 100%;max-width:none}}
