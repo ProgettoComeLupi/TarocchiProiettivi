@@ -979,9 +979,7 @@
   return best;
  }
  function visible(b){var r=b.getBoundingClientRect();if(r.width<8||r.height<8)return false;var cs=getComputedStyle(b);return cs.visibility!=='hidden'&&cs.display!=='none'&&parseFloat(cs.opacity)>0.05}
- function isExit(b){var id=(b.id||'')+' '+(b.getAttribute('data-action')||'')+' '+(b.className||'');var tx=(b.textContent||'').trim();
-  if(b.hasAttribute('aria-haspopup')||/(^|[\s_-])(info|menu|settings|more)([\s_-]|$)/i.test(id))return true;
-  return /exit|esci|logout|tp291|c242|course242/i.test(id)||/^(Esci|Exit|Info|Altro|More)$/i.test(tx)}
+ function isExit(b){return false}
  function buttons(el){var all=el.querySelectorAll('button,a[href],[role=tab]');var out=[];
   for(var i=0;i<all.length;i++){var b=all[i];if(b.disabled||b.getAttribute('aria-disabled')==='true')continue;if(!visible(b)||isExit(b))continue;
    if(b.parentElement&&b.parentElement.closest('button'))continue;out.push(b)}
@@ -1002,16 +1000,22 @@
   }
   return false;
  }
- var sw=null;
+ var sw=null,swCtx=null;
  document.addEventListener('touchstart',function(e){
   sw=null;if(e.touches.length!==1)return;
   var p=e.touches[0],vh=window.innerHeight,vw=window.innerWidth;
   if(p.clientX<22||p.clientX>vw-22)return;          /* bordi: gesti di sistema */
-  var bar=bottomBar();if(!bar)return;
+  var bar=bottomBar()||(swCtx&&swCtx.bar&&swCtx.bar.el.isConnected?{el:swCtx.bar.el,r:swCtx.bar.el.getBoundingClientRect()}:null);if(!bar)return;
   var band=Math.max(bar.r.top-64,vh*.78);
   if(p.clientY<band)return;
-  if(anyOverlayOpen()||ownsGesture(e.target))return;
-  sw={x:p.clientX,y:p.clientY,t:performance.now(),bar:bar,lock:0};
+  var viaDlg=null;
+  if(anyOverlayOpen()){
+   /* finestra aperta dallo swipe stesso (Info, Esci…): lo swipe in basso la chiude e prosegue */
+   if(!(swCtx&&swCtx.dlg&&swCtx.dlg.isConnected&&swCtx.dlg.hasAttribute('open')&&document.querySelectorAll('dialog[open]').length===1))return;
+   if(p.clientY<vh*.78)return;
+   viaDlg=swCtx;
+  }else if(ownsGesture(e.target))return;
+  sw={x:p.clientX,y:p.clientY,t:performance.now(),bar:bar,lock:0,via:viaDlg};
  },{passive:true,capture:true});
  document.addEventListener('touchmove',function(e){
   if(!sw)return;if(e.touches.length!==1||e.defaultPrevented){sw=null;return}
@@ -1026,11 +1030,18 @@
   if(Math.abs(dy)>Math.abs(dx)*.7)return;
   if(!(Math.abs(dx)>=64||Math.abs(dx)/dt>0.35&&Math.abs(dx)>28))return;
   var bs=buttons(s.bar.el);if(bs.length<2)return;
-  var i=current(bs),dir=dx<0?1:-1,j=i<0?(dir>0?0:bs.length-1):i+dir;
+  var i=current(bs),dir=dx<0?1:-1;
+  if(s.via&&s.via.btn){var k=bs.indexOf(s.via.btn);if(k>=0)i=k}
+  var j=i<0?(dir>0?0:bs.length-1):i+dir;
   if(j<0||j>=bs.length){nudge(s.bar.el,dir);return}
-  markNav(dir);navDir=dir;
-  try{bs[j].click()}catch(_){}
-  hint(bs[j]);
+  if(s.via&&s.via.dlg&&s.via.dlg.hasAttribute('open')){try{s.via.dlg.close()}catch(_){}}
+  markNav(dir);navDir=dir;swCtx=null;
+  var target=bs[j],bar=s.bar;
+  setTimeout(function(){
+   try{target.click()}catch(_){}
+   hint(target);
+   setTimeout(function(){var d=document.querySelectorAll('dialog[open]');swCtx={bar:bar,btn:target,dlg:d.length===1?d[0]:null}},260);
+  },s.via?180:0);
  },{passive:true,capture:true});
  document.addEventListener('touchcancel',function(){sw=null},{passive:true,capture:true});
  function hint(b){if(reduced())return;try{b.animate([{scale:.94},{scale:1}],{duration:220,easing:EASE})}catch(_){}}
