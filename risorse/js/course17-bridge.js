@@ -21,7 +21,7 @@ window.CorsoConsultazione={
  }
 };
 levelControl.addEventListener('change',()=>window.CorsoConsultazione.set(levelControl.value));
-// TAROCCHI PROIETTIVI 1.3.33 — livello informativo indipendente del Laboratorio professionale.
+// TAROCCHI PROIETTIVI 1.3.34 — livello informativo indipendente del Laboratorio professionale.
 const labLevelKey='laboratorio.preferenze.consultazione';
 let labLevel='studio';
 try{const saved=localStorage.getItem(labLevelKey);if(levels.includes(saved))labLevel=saved;}catch(_){}
@@ -290,7 +290,7 @@ function makeFrame(){
  // Educational selection context in the original radial-star view.
  const labScript=mode.script
   .replace("const APP_ID = 'laboratorio-proiettivo';","const APP_ID = 'corso-laboratorio-didattico';")
-  .replace("const APP_VERSION = '5.0.14 · Revisione gradienti e menu';","const APP_VERSION = '1.3.33';").replace(/Luciano Maiorano · Laboratorio \$\{APP_VERSION\} · edizione (?:desktop )?offline/g,"Luciano Maiorano · Corso ${APP_VERSION} · strumenti didattici")
+  .replace("const APP_VERSION = '5.0.14 · Revisione gradienti e menu';","const APP_VERSION = '1.3.34';").replace(/Luciano Maiorano · Laboratorio \$\{APP_VERSION\} · edizione (?:desktop )?offline/g,"Luciano Maiorano · Corso ${APP_VERSION} · strumenti didattici")
   .replace("try{lab398Theme=localStorage.getItem(lab398ThemeKey)==='dark'?'dark':'light';}catch(_){/* Apertura file locale */}","try{lab398Theme=parent.document.documentElement.dataset.theme==='dark'?'dark':'light';}catch(_){lab398Theme='light';}")
   .replace('<button type="button" data-action="group-view" data-tab="carte"><strong>▦ Classificazione libera</strong><small>Gestisci direttamente i gruppi P/N/T</small></button>','')
   .replace("const sourceContext=ui.params.get('origine')==='seduta'?'classificazione P/N/T della Seduta':'carte evidenziate sul Tavolo';","const sourceContext=ui.params.get('origine')==='corso'?'carte proposte dalla lezione (studio) ' : ui.params.get('origine')==='seduta'?'classificazione P/N/T della Seduta':'carte evidenziate sul Tavolo';").replace('window.__LAB_ROLE_API={',`window.__LAB_ROLE_API={
