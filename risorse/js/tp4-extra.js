@@ -659,6 +659,21 @@
    }
    return r;
   }
+  /* frasi composte dal software (terne): si traducono gli spazi variabili e si ricompone la frase */
+  function T1(x){x=x.trim();var r=one(x);if(r==null){var o=norm(x);if(o.k==='{c0}')r=fill('{c0}',o)}return r==null?x:r}
+  function TC(x){x=x.trim();return cardEn[x]||cardEn[x.replace(/'/g,'’')]||x}
+  var PAT=[
+   [/^(.+?) mette in primo piano (.+?)\. (.+?) introduce una difficoltà possibile: (.+?)\. (.+?) suggerisce una direzione praticabile: (.+?)\.$/,function(m){return TC(m[1])+' brings to the fore '+T1(m[2])+'. '+TC(m[3])+' introduces a possible difficulty: '+T1(m[4])+'. '+TC(m[5])+' suggests a workable direction: '+T1(m[6])+'.'}],
+   [/^Le tre immagini insistono sullo stesso ambito \((.+?)\): questa insistenza può indicare un tema da esplorare sotto prospettive diverse, senza dare per scontato che sia un problema\.$/,function(m){return 'The three images insist on the same area ('+T1(m[1])+'): this insistence may point to a theme to explore from different perspectives, without taking for granted that it is a problem.'}],
+   [/^Le prime due immagini insistono sul tema (.+?), mentre la terza apre verso (.+?)\. Il passaggio invita a vedere se il postulante riconosce un cambiamento di prospettiva\.$/,function(m){return 'The first two images insist on the theme of '+T1(m[1])+', while the third opens towards '+T1(m[2])+'. The passage invites you to see whether the querent recognises a change of perspective.'}],
+   [/^La seconda e la terza figura condividono il tema (.+?), ma la terza offre un modo diverso di affrontarlo\. È un possibile punto di svolta della storia\.$/,function(m){return 'The second and third figures share the theme of '+T1(m[1])+', but the third offers a different way of facing it. It is a possible turning point in the story.'}],
+   [/^La sequenza attraversa tre funzioni diverse — (.+?), (.+?) e (.+?) — e può essere esplorata come passaggio dall'intenzione alla difficoltà e poi alla possibilità di risposta\.$/,function(m){return 'The sequence passes through three different functions — '+T1(m[1])+', '+T1(m[2])+' and '+T1(m[3])+' — and can be explored as a passage from intention to difficulty and then to the possibility of a response.'}],
+   [/^Fra (.+?) e (.+?), che cosa cambia per te\? Guardando (.+?), quale gesto o possibilità riconosci nella tua situazione concreta\?$/,function(m){return 'Between '+TC(m[1])+' and '+TC(m[2])+', what changes for you? Looking at '+TC(m[3])+', which gesture or possibility do you recognise in your concrete situation?'}],
+   [/^Nella classificazione registrata: (.+?)\. (Il contrasto tra accoglienza e rifiuto è un punto da discutere, non una conclusione automatica\.|Il valore soggettivo di ogni simbolo va confermato attraverso le parole del postulante\.)$/,function(m){return 'In the recorded classification: '+m[1].split('; ').map(function(x){var q=x.match(/^(.+?) \((.+)\)$/);return q?TC(q[1])+' ('+(q[2]==='non classificata'?'not classified':q[2])+')':x}).join('; ')+'. '+(m[2].indexOf('contrasto')===0?'The contrast between welcome and rejection is a point to discuss, not an automatic conclusion.':'The subjective value of each symbol must be confirmed through the querent’s words.')}],
+   [/^La ripetizione di (.+?) è una scelta consentita sul Tavolo; richiama di nuovo lo stesso simbolo, senza creare una seconda voce identica nel repertorio\.$/,function(m){return 'Repeating '+m[1].split(' e ').map(TC).join(' and ')+' is a choice allowed on the Table; it calls up the same symbol again, without creating a second identical entry in the repertoire.'}],
+   [/^Prospettiva (\d+) · capitolo di (.+)$/,function(m){return 'Perspective '+m[1]+' · chapter on '+TC(m[2])}]
+  ];
+  function pat(s){if(L!=='en')return null;for(var i=0;i<PAT.length;i++){var m=s.match(PAT[i][0]);if(m)return PAT[i][1](m)}return null}
   function tr(raw){
    if(cache.has(raw))return cache.get(raw);
    var s=raw.replace(/\s+/g,' ').trim(),r=null;
@@ -669,6 +684,7 @@
      parts=parts.map(function(p){var t=oneC(p.trim());if(t!=null){hit=true;return t}return p});
      if(hit)r=parts.join(' · ');
     }
+    if(r==null)r=pat(s);
     if(r==null){var i=s.indexOf(': ');if(i>0){var h=one(s.slice(0,i+1));if(h!=null)r=h+' '+s.slice(i+2)}}
     if(r!=null){var lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0];r=lead+r+tail}
    }
