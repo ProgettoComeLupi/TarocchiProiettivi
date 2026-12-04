@@ -747,10 +747,10 @@ html[data-lesson-version] .topbar .course17-actions>#tp23-fullscreen svg{width:1
 .tp24-paper[data-tp24-paper="bianco"]{background:#ffffff}.tp24-paper[data-tp24-paper="crema"]{background:#f6eedb}.tp24-paper[data-tp24-paper="seppia"]{background:#e9d6b4}.tp24-paper[data-tp24-paper="salvia"]{background:#e1e9dc}.tp24-paper[data-tp24-paper="notte"]{background:#1d2622}
 #pdf-dialog .tp24-ebook{--bg:#f6eedb;--ink:#2b2520;--soft:rgba(43,37,32,.55);--rule:rgba(43,37,32,.16);flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);transition:background-color 200ms ease,color 200ms ease}
 #pdf-dialog .tp24-ebook[hidden]{display:none!important}
-.tp24-ebook[data-paper="bianco"]{--bg:#ffffff;--ink:#1f1f1f;--soft:rgba(31,31,31,.55);--rule:rgba(31,31,31,.14)}
-.tp24-ebook[data-paper="seppia"]{--bg:#e9d6b4;--ink:#3a2c1d;--soft:rgba(58,44,29,.6);--rule:rgba(58,44,29,.2)}
-.tp24-ebook[data-paper="salvia"]{--bg:#e1e9dc;--ink:#20302a;--soft:rgba(32,48,42,.6);--rule:rgba(32,48,42,.18)}
-.tp24-ebook[data-paper="notte"]{--bg:#1d2622;--ink:#e6e0d2;--soft:rgba(230,224,210,.6);--rule:rgba(230,224,210,.16)}
+#pdf-dialog .tp24-ebook[data-paper="bianco"]{--bg:#ffffff;--ink:#1f1f1f;--soft:rgba(31,31,31,.55);--rule:rgba(31,31,31,.14)}
+#pdf-dialog .tp24-ebook[data-paper="seppia"]{--bg:#e9d6b4;--ink:#3a2c1d;--soft:rgba(58,44,29,.6);--rule:rgba(58,44,29,.2)}
+#pdf-dialog .tp24-ebook[data-paper="salvia"]{--bg:#e1e9dc;--ink:#20302a;--soft:rgba(32,48,42,.6);--rule:rgba(32,48,42,.18)}
+#pdf-dialog .tp24-ebook[data-paper="notte"]{--bg:#1d2622;--ink:#e6e0d2;--soft:rgba(230,224,210,.6);--rule:rgba(230,224,210,.16)}
 .tp24-book{max-width:36em;margin:0 auto;padding:18px 20px 40vh;font:400 var(--tp24-size,18px)/1.62 Georgia,'Gelasio','Iowan Old Style',serif;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .tp24-ebook[data-family="sans"] .tp24-book{font-family:var(--tp-sans,system-ui,sans-serif);line-height:1.58}
 .tp24-page{display:block}
@@ -770,7 +770,7 @@ html[data-lesson-version] .topbar .course17-actions>#tp23-fullscreen svg{width:1
 a.tp24-toc:active{opacity:.6}
 .tp24-fig{margin:1em 0;text-align:center}
 .tp24-fig img{max-width:100%;height:auto;border-radius:2px}
-.tp24-ebook[data-paper="notte"] .tp24-fig img{filter:brightness(.88)}
+#pdf-dialog .tp24-ebook[data-paper="notte"] .tp24-fig img{filter:brightness(.88)}
 @media(max-width:700px){.tp24-book{padding:12px 16px 40vh}#pdf-dialog .tp24-switch button{min-width:56px;padding:0 10px}#pdf-dialog .tp24-paper{width:26px;height:26px;min-width:26px;min-height:26px}}
 #pdf-dialog .tp24-ebook{position:relative}
 @media(max-width:700px){#pdf-dialog[data-tp24="ebook"] #pdf-download{display:none!important}}
