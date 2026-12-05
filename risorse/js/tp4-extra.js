@@ -444,18 +444,20 @@
  var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  function desk(){var b=document.body;return b&&b.getAttribute('data-edition')==='desktop'}
  function later(){setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},60)}
+ function TPT(s){try{var c=window.top.__TPI18N;if(c&&c.lang==='en'){var r=c.tr(s);if(r)return r}}catch(e){}return s}
+ function setL(b,v){v=TPT(v);if(b.getAttribute('aria-label')!==v)b.setAttribute('aria-label',v);if(b.title!==v)b.title=v}
  function qButton(np){
   var acts=np.querySelector('.lab395-aside-header .lab437-editor-head-actions');if(!acts)return;
   var btn=acts.querySelector('[data-tp-q-fold]');
   if(!btn){btn=document.createElement('button');btn.type='button';btn.className='tp-col-fold';btn.setAttribute('data-tp-q-fold','');btn.innerHTML=ICO;acts.appendChild(btn)}
   var closed=get(KQ,false);
-  btn.setAttribute('aria-expanded',String(!closed));btn.setAttribute('aria-label',closed?'Apri il Quaderno':'Riduci il Quaderno');btn.title=closed?'Apri il Quaderno':'Riduci il Quaderno';
+  btn.setAttribute('aria-expanded',String(!closed));setL(btn,closed?'Apri il Quaderno':'Riduci il Quaderno');
  }
  function cButton(chat,folded){
   var hd=chat.querySelector(':scope>header');if(!hd)return;
   var btn=hd.querySelector('[data-tp-chat-fold]');
   if(!btn){btn=document.createElement('button');btn.type='button';btn.className='tp-col-fold tp-chat-fold';btn.setAttribute('data-tp-chat-fold','');btn.innerHTML='<span class="tp-chat-new" hidden></span>'+ICO;hd.appendChild(btn)}
-  btn.setAttribute('aria-expanded',String(!folded));btn.setAttribute('aria-label',folded?'Apri la chat':'Riduci la chat');btn.title=folded?'Apri la chat':'Riduci la chat';
+  btn.setAttribute('aria-expanded',String(!folded));setL(btn,folded?'Apri la chat':'Riduci la chat');
   var n=btn.querySelector('.tp-chat-new');if(n){n.hidden=!unread;n.textContent=unread>9?'9+':String(unread)}
  }
  function apply(){
